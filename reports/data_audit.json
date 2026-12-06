@@ -1,0 +1,87 @@
+{
+  "all_images_verified": true,
+  "cross_official_split_duplicates": 0,
+  "exact_duplicate_sets": [],
+  "groups": [
+    {
+      "background": 0,
+      "bird": 0,
+      "n": 3498,
+      "split": 0
+    },
+    {
+      "background": 1,
+      "bird": 0,
+      "n": 184,
+      "split": 0
+    },
+    {
+      "background": 0,
+      "bird": 1,
+      "n": 56,
+      "split": 0
+    },
+    {
+      "background": 1,
+      "bird": 1,
+      "n": 1057,
+      "split": 0
+    },
+    {
+      "background": 0,
+      "bird": 0,
+      "n": 467,
+      "split": 1
+    },
+    {
+      "background": 1,
+      "bird": 0,
+      "n": 466,
+      "split": 1
+    },
+    {
+      "background": 0,
+      "bird": 1,
+      "n": 133,
+      "split": 1
+    },
+    {
+      "background": 1,
+      "bird": 1,
+      "n": 133,
+      "split": 1
+    },
+    {
+      "background": 0,
+      "bird": 0,
+      "n": 2255,
+      "split": 2
+    },
+    {
+      "background": 1,
+      "bird": 0,
+      "n": 2255,
+      "split": 2
+    },
+    {
+      "background": 0,
+      "bird": 1,
+      "n": 642,
+      "split": 2
+    },
+    {
+      "background": 1,
+      "bird": 1,
+      "n": 642,
+      "split": 2
+    }
+  ],
+  "metadata_sha256": "2f023b9dc371f6fbb82c7cb810ff0f03e19c54c8055a2e37517ae7bb56644362",
+  "n_images": 11788,
+  "split_counts": {
+    "0": 4795,
+    "1": 1199,
+    "2": 5794
+  },
+  "test_performance_evaluated": false
+}
