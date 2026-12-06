@@ -1,0 +1,258 @@
+{
+  "backbone_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "cache_sha256": "31468dc24e1534fdaa5fd5fbb17683ed55e8c39004c72e660d394aa1b9b2ee91",
+  "checkpoint_sha256": "b3a1d2a3336d9faacc30895301c7aa861d07a5ef212be6d74c6dd9dcf07ae30e",
+  "config": {
+    "augmentation": false,
+    "device": "cuda",
+    "extraction_batch_size": 64,
+    "gate_fit_size": 599,
+    "head_batch_size": 256,
+    "head_tune_fraction": 0.2,
+    "learning_rate": 0.001,
+    "max_epochs": 200,
+    "num_workers": 0,
+    "precision": "float32",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold_select_size": 600,
+    "weight_decay": 0.0001,
+    "weights": "ResNet18_Weights.IMAGENET1K_V1"
+  },
+  "config_sha256": "bb3d0b0d03ddab983ddc74231f94e8853f92974fd7f894a3db0b5b473eacc5cd",
+  "full_training_metrics_not_test": {
+    "early": {
+      "accuracy": 0.9040667361835245,
+      "bce": 0.24901045858860016,
+      "groups": {
+        "0": {
+          "accuracy": 0.9854202401372213,
+          "n": 3498
+        },
+        "1": {
+          "accuracy": 0.2826086956521739,
+          "n": 184
+        },
+        "2": {
+          "accuracy": 0.017857142857142856,
+          "n": 56
+        },
+        "3": {
+          "accuracy": 0.7899716177861873,
+          "n": 1057
+        }
+      }
+    },
+    "final": {
+      "accuracy": 0.9820646506777894,
+      "bce": 0.056937213987112045,
+      "groups": {
+        "0": {
+          "accuracy": 0.9988564894225271,
+          "n": 3498
+        },
+        "1": {
+          "accuracy": 0.8858695652173914,
+          "n": 184
+        },
+        "2": {
+          "accuracy": 0.6428571428571429,
+          "n": 56
+        },
+        "3": {
+          "accuracy": 0.9612109744560076,
+          "n": 1057
+        }
+      }
+    },
+    "mean_bce": 0.17003871500492096,
+    "middle": {
+      "accuracy": 0.9236704900938477,
+      "bce": 0.20416849851608276,
+      "groups": {
+        "0": {
+          "accuracy": 0.9911377930245855,
+          "n": 3498
+        },
+        "1": {
+          "accuracy": 0.30434782608695654,
+          "n": 184
+        },
+        "2": {
+          "accuracy": 0.017857142857142856,
+          "n": 56
+        },
+        "3": {
+          "accuracy": 0.8561967833491012,
+          "n": 1057
+        }
+      }
+    },
+    "n": 4795
+  },
+  "initial_internal_holdout": {
+    "early": {
+      "accuracy": 0.762252346193952,
+      "bce": 0.6652699112892151,
+      "groups": {
+        "0": {
+          "accuracy": 0.9914285714285714,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 1.0,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 0.0,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.0,
+          "n": 211
+        }
+      }
+    },
+    "final": {
+      "accuracy": 0.42752867570385816,
+      "bce": 0.7571339011192322,
+      "groups": {
+        "0": {
+          "accuracy": 0.36142857142857143,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 0.3783783783783784,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 0.5454545454545454,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.6492890995260664,
+          "n": 211
+        }
+      }
+    },
+    "mean_bce": 0.7133851051330566,
+    "middle": {
+      "accuracy": 0.21584984358706985,
+      "bce": 0.7177514433860779,
+      "groups": {
+        "0": {
+          "accuracy": 0.01,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 0.16216216216216217,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 1.0,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.8672985781990521,
+          "n": 211
+        }
+      }
+    },
+    "n": 959
+  },
+  "manifest_sha256": "8b5c9bbdcf091585217681583acf71d946d1d1e1dde4092cdcca4ad1ae9c8b9b",
+  "official_validation_performance_evaluated": false,
+  "refit_n": 4795,
+  "seed": 0,
+  "selected_at_max_epoch": false,
+  "selected_epoch": 198,
+  "selected_internal_holdout": {
+    "early": {
+      "accuracy": 0.8936392075078207,
+      "bce": 0.27782467007637024,
+      "groups": {
+        "0": {
+          "accuracy": 0.9857142857142858,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 0.2972972972972973,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 0.0,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.7393364928909952,
+          "n": 211
+        }
+      }
+    },
+    "final": {
+      "accuracy": 0.9562043795620438,
+      "bce": 0.13340511918067932,
+      "groups": {
+        "0": {
+          "accuracy": 0.9871428571428571,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 0.7027027027027027,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 0.5454545454545454,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.919431279620853,
+          "n": 211
+        }
+      }
+    },
+    "mean_bce": 0.21933622658252716,
+    "middle": {
+      "accuracy": 0.908237747653806,
+      "bce": 0.24677889049053192,
+      "groups": {
+        "0": {
+          "accuracy": 0.9914285714285714,
+          "n": 700
+        },
+        "1": {
+          "accuracy": 0.2702702702702703,
+          "n": 37
+        },
+        "2": {
+          "accuracy": 0.0,
+          "n": 11
+        },
+        "3": {
+          "accuracy": 0.7914691943127962,
+          "n": 211
+        }
+      }
+    },
+    "n": 959
+  },
+  "selection_fit_n": 3836,
+  "selection_holdout_n": 959,
+  "serialization_exact": true,
+  "source_commit": "15e2ca2f3e1d7871ae8c68e06c6aba2224c5c014",
+  "source_sha256": {
+    "common.py": "d803fbeac0bf7da112234d527f8bd9396b807f68b11593fa34c184afaa7767c2",
+    "data.py": "00ba3426d4c45abc034999724e71520884fe3d869402e6e43c1ffbe95e0eb25a",
+    "extract.py": "8a8f520def6dbdf5dc9fc513fd1ac05ecc7e54bf77aede540216cae15bac2ac2",
+    "models.py": "2d6c9e6278127174c1a9674630ebceae7abcddeec8718390d6a370cbc6546e2d",
+    "train_heads.py": "5334075c8440fbccbe6e1f038340f70ba636d3753a67e3fc2fe373f30e6b968a"
+  },
+  "test_performance_evaluated": false,
+  "torch": "2.7.1+cu128",
+  "training_device": "cpu"
+}

@@ -1,0 +1,24 @@
+{
+  "cache_matches_pretrained_backbone": true,
+  "checks": [
+    {
+      "checkpoint_sha256": "b3a1d2a3336d9faacc30895301c7aa861d07a5ef212be6d74c6dd9dcf07ae30e",
+      "live_and_cached_predictions_match": true,
+      "recomputed_metrics_match": true,
+      "seed": 0,
+      "selected_epoch": 198
+    }
+  ],
+  "feature_max_absolute_errors": {
+    "early": 0.0,
+    "final": 3.0994415283203125e-06,
+    "middle": 1.043081283569336e-07
+  },
+  "live_probe_images": 8,
+  "official_validation_performance_evaluated": false,
+  "seeds_checked": [
+    0
+  ],
+  "test_images_in_cache": 0,
+  "test_performance_evaluated": false
+}
