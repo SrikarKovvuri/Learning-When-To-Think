@@ -4,7 +4,7 @@ Compare confidence routing with learned reliability across compute levels using 
 
 ## Current milestone
 
-Implement and run steps 1–6: environment, official data audit, saved partitions, deterministic features, and head training for seeds 0–4. Stop for review before fitting gates or evaluating official test performance.
+**Completed:** steps 1–6, including verified head training for seeds 0–4. Read the [head-training review](docs/HEAD_REVIEW.md). Work stops here for review before fitting gates or evaluating official test performance.
 
 ## Local setup (Windows PowerShell)
 
@@ -23,7 +23,7 @@ See [the protocol](docs/protocol.md) for data boundaries and the agreed later ro
 
 Use the official Waterbirds v1.0 archive linked by [WILDS](https://github.com/p-lambda/wilds/blob/main/wilds/datasets/waterbirds_dataset.py), preserving the original split. Dataset use is restricted to non-commercial research and education; the dataset is not redistributed here. [Original authors](https://github.com/kohpangwei/group_DRO#waterbirds).
 
-Commands and observed results will be added as each stage is verified.
+The commands below reproduce the implemented stages; observed results and limitations are recorded in the review.
 
 ## Run the head-training milestone
 

@@ -7,6 +7,34 @@
       "recomputed_metrics_match": true,
       "seed": 0,
       "selected_epoch": 198
+    },
+    {
+      "checkpoint_sha256": "ca936217a3377898a5ab17928035dc6704db09ff09a940f35efe30c5742f685b",
+      "live_and_cached_predictions_match": true,
+      "recomputed_metrics_match": true,
+      "seed": 1,
+      "selected_epoch": 198
+    },
+    {
+      "checkpoint_sha256": "b269174d2fc573de113add29e5d6d5549c7f6a2e01c5ca125d8413a95e71394b",
+      "live_and_cached_predictions_match": true,
+      "recomputed_metrics_match": true,
+      "seed": 2,
+      "selected_epoch": 200
+    },
+    {
+      "checkpoint_sha256": "3207581284df90af4302a5c6844b48ce4a7d0307f41fd5941f41b09989a08c8d",
+      "live_and_cached_predictions_match": true,
+      "recomputed_metrics_match": true,
+      "seed": 3,
+      "selected_epoch": 200
+    },
+    {
+      "checkpoint_sha256": "c390394e200d0c808dec68cf9c1a7f973c0c69a39010bc2f20ff1bbff0c0b9a0",
+      "live_and_cached_predictions_match": true,
+      "recomputed_metrics_match": true,
+      "seed": 4,
+      "selected_epoch": 196
     }
   ],
   "feature_max_absolute_errors": {
@@ -17,7 +45,11 @@
   "live_probe_images": 8,
   "official_validation_performance_evaluated": false,
   "seeds_checked": [
-    0
+    0,
+    1,
+    2,
+    3,
+    4
   ],
   "test_images_in_cache": 0,
   "test_performance_evaluated": false
