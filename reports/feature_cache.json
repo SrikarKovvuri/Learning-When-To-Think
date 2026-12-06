@@ -1,0 +1,28 @@
+{
+  "backbone_after_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "backbone_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "batch_size": 64,
+  "cache_sha256": "31468dc24e1534fdaa5fd5fbb17683ed55e8c39004c72e660d394aa1b9b2ee91",
+  "cuda_runtime": "12.8",
+  "dimensions": {
+    "early": 128,
+    "final": 512,
+    "middle": 256
+  },
+  "dtype": "float32",
+  "extraction_seconds": 219.68721339991316,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "image_checksums_sha256": "8c2776108f50d109ff0bda365cd7a6a6649e4f91e422535569423285099cb434",
+  "metadata_sha256": "2f023b9dc371f6fbb82c7cb810ff0f03e19c54c8055a2e37517ae7bb56644362",
+  "n_images": 5994,
+  "peak_cuda_allocated_bytes": 494566400,
+  "split_counts": {
+    "train": 4795,
+    "validation": 1199
+  },
+  "test_images_processed": 0,
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1"
+}

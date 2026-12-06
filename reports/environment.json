@@ -1,0 +1,12 @@
+{
+  "cuda_available": true,
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_memory_bytes": 8585216000,
+  "numpy": "2.2.6",
+  "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.14, 8188 MiB",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.0",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128"
+}
