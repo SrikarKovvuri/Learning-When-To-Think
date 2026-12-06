@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "extraction_batch_size": 64,
+  "num_workers": 0,
+  "head_batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 200,
+  "head_tune_fraction": 0.2,
+  "gate_fit_size": 599,
+  "threshold_select_size": 600,
+  "device": "cuda",
+  "precision": "float32",
+  "augmentation": false
+}
