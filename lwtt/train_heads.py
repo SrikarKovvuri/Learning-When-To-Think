@@ -101,13 +101,15 @@ def train_seed(seed, cache, cache_info, frame):
             best = {"epoch": number, "metrics": metrics, "state_dict": copy.deepcopy(heads.state_dict())}
         if number % 25 == 0:
             print(f"Seed {seed}: selection epoch {number}, holdout BCE {metrics['mean_bce']:.5f}, best epoch {best['epoch']}", flush=True)
-    pd.DataFrame(history).to_csv(output / "selection_history.csv", index=False)
+    pd.DataFrame(history).to_csv(output / "selection_history.csv", index=False, lineterminator="\n")
     provenance = {
         "seed": seed, "config": cfg, "config_sha256": sha256(ROOT / "configs/heads.json"),
         "manifest_sha256": sha256(manifest_path), "cache_sha256": cache_info["cache_sha256"],
         "backbone_sha256": cache_info["backbone_sha256"],
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "torch": str(torch.__version__), "training_device": "cpu",
+        "source_sha256": {name: sha256(ROOT / "lwtt" / name) for name in
+                          ("common.py", "data.py", "extract.py", "models.py", "train_heads.py")},
     }
     torch.save({"state_dict": best["state_dict"], "epoch": best["epoch"], "phase": "internal_selection",
                 **provenance}, output / "selection.pt")
@@ -129,7 +131,7 @@ def train_seed(seed, cache, cache_info, frame):
     with torch.no_grad():
         probe = tuple(x[:32] for x in full[0])
         torch.testing.assert_close(restored(probe), heads(probe), rtol=0, atol=0)
-    pd.DataFrame(refit_history).to_csv(output / "refit_history.csv", index=False)
+    pd.DataFrame(refit_history).to_csv(output / "refit_history.csv", index=False, lineterminator="\n")
     summary = {
         **provenance, "selected_epoch": best["epoch"],
         "selection_fit_n": len(fit[1]), "selection_holdout_n": len(tune[1]), "refit_n": len(full[1]),

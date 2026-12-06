@@ -11,3 +11,5 @@ if ($LASTEXITCODE -ne 0) { throw "Invariant checks failed" }
 if ($LASTEXITCODE -ne 0) { throw "Feature extraction failed" }
 & $python -u -m lwtt.train_heads
 if ($LASTEXITCODE -ne 0) { throw "Head training failed" }
+& $python -u -m lwtt.verify_heads
+if ($LASTEXITCODE -ne 0) { throw "Checkpoint verification failed" }

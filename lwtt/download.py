@@ -3,7 +3,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-from .common import ROOT, save_json, sha256
+from .common import ROOT, read_json, save_json, sha256
 
 URL = "https://huggingface.co/datasets/pangwei/wilds-waterbirds/resolve/9df26fc8b17c3e54650b0ee634ab2d7804c638f1/waterbirds_v1.0.tar.gz"
 EXPECTED_BYTES = 489289072
@@ -42,6 +42,8 @@ def main():
     destination = ROOT / "data/raw"
     marker = destination / ".extracted.json"
     digest = sha256(archive)
+    if marker.exists() and read_json(marker)["archive_sha256"] != digest:
+        raise ValueError("Extraction marker does not match downloaded archive")
     if not marker.exists():
         safe_extract(archive, destination)
         save_json(marker, {"archive_sha256": digest})

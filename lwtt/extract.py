@@ -36,6 +36,10 @@ def load_cache():
     info = read_json(ROOT / "reports/feature_cache.json")
     if sha256(path) != info["cache_sha256"]:
         raise ValueError("Feature cache checksum mismatch")
+    if info["transform"] != repr(WEIGHTS.transforms()) or info["weights"] != str(WEIGHTS):
+        raise ValueError("Preprocessing/weights changed since extraction")
+    if info["torch"] != str(torch.__version__) or info["torchvision"] != str(torchvision.__version__):
+        raise ValueError("PyTorch/torchvision changed since extraction")
     frame, _, csv = metadata()
     if sha256(csv) != info["metadata_sha256"]:
         raise ValueError("Metadata changed since extraction")
@@ -56,6 +60,8 @@ def load_cache():
 
 def main():
     cfg = config()
+    if cfg["weights"] != str(WEIGHTS) or cfg["precision"] != "float32" or cfg["augmentation"]:
+        raise ValueError("Unsupported extraction configuration")
     deterministic(0)
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for the recorded feature extraction")

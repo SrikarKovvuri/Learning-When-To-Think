@@ -99,7 +99,7 @@ def main():
     if cross_split:
         raise ValueError(f"Exact image duplicates cross official splits: {cross_split[:3]}")
     (ROOT / "reports").mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(ROOT / "reports/image_checksums.csv", index=False)
+    pd.DataFrame(rows).to_csv(ROOT / "reports/image_checksums.csv", index=False, lineterminator="\n")
     digest = sha256(csv)
     groups = [
         {"split": int(split), "bird": int(y), "background": int(place), "n": int(n)}

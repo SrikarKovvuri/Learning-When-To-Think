@@ -1,0 +1,7 @@
+{
+  "bytes": 489289072,
+  "license_note": "Non-commercial research and educational use; data not redistributed",
+  "sha256": "395444bbd7ca02036173877d72f9e818031e577d44b79e0fda7794c5e0072cc4",
+  "source": "Official WILDS Waterbirds v1.0 loader; immutable Hugging Face revision",
+  "url": "https://huggingface.co/datasets/pangwei/wilds-waterbirds/resolve/9df26fc8b17c3e54650b0ee634ab2d7804c638f1/waterbirds_v1.0.tar.gz"
+}

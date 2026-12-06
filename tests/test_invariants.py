@@ -111,3 +111,43 @@ def test_archive_rejects_paths_outside_destination(tmp_path):
     with pytest.raises(ValueError, match="Unsafe archive"):
         safe_extract(archive, tmp_path / "extract")
     assert not (tmp_path / "escaped.txt").exists()
+
+def test_complete_selection_and_refit_contract(tmp_path, monkeypatch, official_frame):
+    import json
+    import lwtt.train_heads as training
+    cfg = training.config()
+    cfg = {**cfg, "max_epochs": 3}
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs/heads.json").write_text(json.dumps(cfg), encoding="utf-8")
+    (tmp_path / "lwtt").mkdir()
+    for name in ("common.py", "data.py", "extract.py", "models.py", "train_heads.py"):
+        (tmp_path / "lwtt" / name).write_text("test source", encoding="utf-8")
+    (tmp_path / "manifests").mkdir()
+    manifest = make_manifest(official_frame, 0, "metadata-hash")
+    (tmp_path / "manifests/seed_0.json").write_text(json.dumps(manifest), encoding="utf-8")
+    selected = official_frame[official_frame.split != 2]
+    cache = {"image_ids": selected.image_id.tolist()}
+    signal = torch.tensor(2 * selected.y.to_numpy() - 1, dtype=torch.float32)
+    for name, dim in zip(("early", "middle", "final"), DIMS):
+        cache[name] = torch.zeros(len(selected), dim)
+        cache[name][:, 0] = signal
+    monkeypatch.setattr(training, "ROOT", tmp_path)
+    monkeypatch.setattr(training, "config", lambda: cfg)
+    monkeypatch.setattr(training.subprocess, "check_output", lambda *a, **k: "test-source\n")
+    summary = training.train_seed(0, cache, {
+        "metadata_sha256": "metadata-hash", "cache_sha256": "cache-hash", "backbone_sha256": "backbone-hash",
+    }, official_frame)
+    output = tmp_path / "artifacts/heads/seed_0"
+    history = pd.read_csv(output / "selection_history.csv")
+    checkpoint = torch.load(output / "heads.pt", weights_only=True)
+    assert summary["selected_epoch"] == int(history.loc[history.tune_mean_bce.idxmin(), "epoch"])
+    assert len(pd.read_csv(output / "refit_history.csv")) == summary["selected_epoch"]
+    assert checkpoint["train_image_ids"] == manifest["head_train"]
+    assert summary["refit_n"] == 4795
+    assert summary["serialization_exact"]
+    assert not summary["official_validation_performance_evaluated"]
+    assert not summary["test_performance_evaluated"]
+    with pytest.raises(FileExistsError):
+        training.train_seed(0, cache, {
+            "metadata_sha256": "metadata-hash", "cache_sha256": "cache-hash", "backbone_sha256": "backbone-hash",
+        }, official_frame)
