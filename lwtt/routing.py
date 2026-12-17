@@ -1,4 +1,4 @@
-"""Confidence replay and conditional inference. Neither interface accepts evaluation labels."""
+"""Score replay and conditional inference. Neither interface accepts evaluation labels."""
 import numpy as np
 import torch
 
@@ -14,7 +14,7 @@ def replay(scores, early, middle):
 
 
 @torch.inference_mode()
-def conditional(encoder, heads, images, early, middle):
+def conditional(encoder, heads, images, early, middle, gates=None):
     """Run later stages only on surviving examples and scatter outputs to input order."""
     b = encoder.backbone
     live = torch.arange(len(images), device=images.device)
@@ -22,17 +22,22 @@ def conditional(encoder, heads, images, early, middle):
     logits = images.new_empty(len(images))
     x = b.maxpool(b.relu(b.bn1(b.conv1(images))))
     x = b.layer1(x)
+    previous = None
     for i, (stage, head, threshold) in enumerate(zip(
             (b.layer2, b.layer3, b.layer4), heads.heads, (early, middle, None), strict=True)):
         x = stage(x)
-        z = head(b.avgpool(x).flatten(1)).flatten()
+        pooled = b.avgpool(x).flatten(1)
+        z = head(pooled).flatten()
         if threshold is None:
             exits[live], logits[live] = i, z
             break
-        stop = confidence(z).double() >= threshold
+        score = confidence(z).double() if gates is None else gates[i](pooled, z, previous)
+        stop = score >= threshold
         exits[live[stop]], logits[live[stop]] = i, z[stop]
         live = live[~stop]
         if not len(live):
             break
+        if gates is not None and i == 0:
+            previous = z[~stop]
         x = x[~stop]
     return exits, logits
