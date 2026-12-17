@@ -1,6 +1,6 @@
 # Experiment protocol
 
-## Independent stopping and confidence baseline (current)
+## Independent stopping and confidence baseline
 
 The train, gate-fit, threshold-selection and test IDs are unchanged. The independent
 run supersedes the shared training duration below. It uses the same frozen features,
@@ -14,7 +14,7 @@ three-loss mean keeps the gradient scale constant as heads finish.
 Each seed has 1,199 validation traces with a zero-based row index into the shared
 feature cache. Only the 600 threshold-selection rows enter baseline scoring,
 fixed-exit comparisons, threshold search and plots. The other 599 rows are
-reserved for future gate training. No official test inference is performed.
+used only to fit gates. No official test inference is performed.
 
 Use sigmoid(abs(logit)) and exit on equality or above. Each exit has 11 empirical
 quantiles from 0 to 1 inclusive plus sentinels 0 (always) and 2 (never).
@@ -46,13 +46,54 @@ Pretrained torchvision ResNet18_Weights.IMAGENET1K_V1, frozen parameters and fro
 
 At this checkpoint cache train and official validation features only; leave official test image inference and all official validation/test prediction metrics unopened. Gate and threshold partitions are prepared but not fitted. Report internal training-holdout metrics as development diagnostics, never as final test results.
 
-## Planned learned comparison after confidence review
+## Learned routing on validation
 
 Early logistic gate: early features + absolute early logit (129 inputs).
 Middle logistic gate: middle features + absolute middle logit + signed early logit + disagreement (259 inputs).
-Targets are current-head correctness. Fit gates independently/concurrently on gate-fit. Fit continuous-input scaling inside each CV fold; leave disagreement binary. Three-fold CV for C in {0.001, 0.01, 0.1, 1, 10}, selected by log loss. Refit on gate-fit. No target class balancing.
+For each seed, fit four independent L2 logistic models concurrently on all 599 gate-fit rows.
+Middle training includes birds that an early policy might stop. Only birds that reach middle count
+towards its routing outcomes. No background field, labels or future outputs enter the feature vector.
+Stratify three shuffled folds by each gate's target using the seed. Fit continuous-input scaling on
+each fold's training rows and leave disagreement binary. Minimize out-of-fold log loss over
+C in {0.001, 0.01, 0.1, 1, 10}, breaking ties towards smaller C. Refit on gate-fit without class
+weighting. Fold scaling into the saved linear weights and verify probabilities against scikit-learn.
+
+- **Correctness** uses binary logistic regression to predict whether the current prediction is right.
+  Its stop score is the estimated probability of correctness.
+- **Gain** uses multinomial logistic regression to predict final correctness minus current correctness.
+  The three classes are harm (−1), unchanged (0) and fix (+1). Unchanged includes two wrong answers.
+  Let g = P(fix) − P(harm) and D be the remaining operations from this exit to routed final.
+  The stop score is 0.5 − 0.5 × D_middle × g / D. This maps expected gain per operation into [0,1]
+  with higher values favoring stopping. At early, this target approximates continuation by always
+  going to final. The actual policy can exit at middle. Each exit has constant D, so rescaling by D
+  preserves the ranking and quantile splits. The compute constraint acts through the joint threshold
+  search. The new information relative to correctness is the estimated change in outcome.
+
+Both policies pay for every visited gate. Charge one absolute value, three extra comparisons for
+middle disagreement, two operations per input per output for the folded linear map, and a threshold
+comparison. Correctness has one output and four sigmoid operations. Gain has three outputs, thirteen
+stable softmax operations and three for the net gain and stop score with a precomputed multiplier.
+The [ledger](../reports/gates/operations.json) includes earlier decisions on all deeper routes.
 
 Compare learned and confidence routing using the same 11-quantile threshold grid plus always/never-stop endpoints per exit (at most 169 pairs). Choose highest validation accuracy under each of 10 shared compute caps in the overlapping feasible range, up to final-only reference compute; tie-break by lower cost then deterministic threshold order. Deduplicate repeated selections. No privileged 85% operating point. Lock thresholds before testing.
+
+The learned [snapshot](../reports/gates/lock.json) records raw grid winners (`early`, `middle`)
+and deployment thresholds (`live_early`, `live_middle`) in selected.csv. An initial live GPU check
+found a single route mismatch in seed 2 at an exact maximum-score cutoff. To avoid numerical ties,
+move each learned cutoff at most 0.000001 inside the interval between the highest continuing and
+lowest stopping scores, limited to half the gap. Preserve endpoints and every validation comparison.
+Apply this deterministic rule after selection without consulting labels or test scores. The prior
+confidence snapshot remains unchanged. Use the learned live thresholds for future inference and replay.
+
+[Paired validation intervals](../reports/gates/paired.csv) use 2,000 Bayesian bootstrap draws
+(seed 42), sharing each unique image's exponential weight across all appearances, policies and caps.
+Within each seed normalize weights within groups, preserve group frequencies for overall accuracy,
+and recompute worst group and gap. Average across seeds within each draw before taking paired
+differences and the 2.5th and 97.5th percentiles. These descriptive intervals condition on fixed
+models, splits and selected thresholds. They omit selection and retraining uncertainty and have
+no multiple-comparison adjustment. Compare at shared caps and show actual costs separately.
+
+## Future test comparison
 
 Count all executed backbone stages, pooling, heads, gates, and scoring under one documented arithmetic convention. Reference cost is backbone + final head only. Plot test accuracy and typical–unusual gap against actual test compute, plus all four group accuracies. Report fixed early/middle/final controls. Typical accuracy averages the two matching groups; unusual accuracy averages the two mismatching groups. Report worst group, exit rates, paired uncertainty, and seed variation. Keep raw average separate from training-distribution-adjusted average, and weight compute consistently for adjusted comparisons.
 
