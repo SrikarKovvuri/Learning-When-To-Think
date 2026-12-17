@@ -1,0 +1,26 @@
+{
+  "correctness": {
+    "decision": [
+      264,
+      527
+    ],
+    "reference": 3636782593,
+    "routed": {
+      "early": 1991485961,
+      "final": 3636934680,
+      "middle": 2814423576
+    }
+  },
+  "gain": {
+    "decision": [
+      792,
+      1575
+    ],
+    "reference": 3636782593,
+    "routed": {
+      "early": 1991486489,
+      "final": 3636936256,
+      "middle": 2814425152
+    }
+  }
+}

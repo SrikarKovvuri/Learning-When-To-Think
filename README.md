@@ -1,10 +1,22 @@
 # Learning When To Think
 
-Compare confidence routing with learned reliability across compute levels using one frozen ImageNet ResNet-18 and three binary Waterbirds heads.
+Compare confidence, learned correctness and expected improvement across compute levels using one frozen ImageNet ResNet-18 and three binary Waterbirds heads.
 
 ## Current milestone
 
-**[Review the confidence baseline on validation](docs/CONFIDENCE_REVIEW.md)** for the ten compute caps, group results, mistakes fixed and introduced, and training curves. The independent run uses separate stopping epochs for the three exits. The [original head review](docs/HEAD_REVIEW.md) documents the earlier shared-duration run. Both are preserved. Gate fitting and official test inference are pending review.
+**[Review the three routing policies on validation](docs/GATE_REVIEW.md)**. Neither logistic policy consistently beat confidence. Similar overall accuracy concealed large differences between the four bird and background groups. The official test split remains untouched.
+
+![Accuracy and typical–unusual gap at ten compute caps](reports/gates/tradeoff.png)
+
+## Reproduce the learned comparison
+
+With the environment, cache, independent heads and confidence reports prepared, run `./scripts/run_gates.ps1` to regenerate validation results from [saved gates](artifacts/gates). Add `-Train` to refit all 20 gates first. The script runs full sequential checks on CUDA. Run `./.venv/Scripts/python.exe -m pytest -q` for the unit tests.
+
+- [Training](lwtt/train_gates.py) fits four models in parallel per seed using the [gate inputs, objectives and costs](lwtt/gates.py).
+- [Threshold selection](lwtt/sweep_gates.py) uses the existing confidence caps. [Verification](lwtt/check_gates.py) compares every selected learned route against live inference.
+- [Paired analysis](lwtt/compare.py) and [plots](lwtt/plot_gates.py) produce the [reports](reports/gates). The [protocol](docs/protocol.md) describes data boundaries, thresholds and uncertainty.
+
+The [confidence review](docs/CONFIDENCE_REVIEW.md) documents independent stopping and the baseline. The [original head review](docs/HEAD_REVIEW.md) covers the archived shared-duration run.
 
 ## Reproduce the confidence baseline
 

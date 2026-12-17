@@ -1,0 +1,77 @@
+{
+  "backbone_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "batch_size": 64,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "verified": [
+    {
+      "candidates": 169,
+      "policy": "correctness",
+      "replay_and_gpu_checks": 6000,
+      "seed": 0,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "gain",
+      "replay_and_gpu_checks": 6000,
+      "seed": 0,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "correctness",
+      "replay_and_gpu_checks": 6000,
+      "seed": 1,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "gain",
+      "replay_and_gpu_checks": 6000,
+      "seed": 1,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "correctness",
+      "replay_and_gpu_checks": 6000,
+      "seed": 2,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "gain",
+      "replay_and_gpu_checks": 6000,
+      "seed": 2,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "correctness",
+      "replay_and_gpu_checks": 6000,
+      "seed": 3,
+      "selected": 10
+    },
+    {
+      "candidates": 169,
+      "policy": "gain",
+      "replay_and_gpu_checks": 5400,
+      "seed": 3,
+      "selected": 9
+    },
+    {
+      "candidates": 169,
+      "policy": "correctness",
+      "replay_and_gpu_checks": 5400,
+      "seed": 4,
+      "selected": 9
+    },
+    {
+      "candidates": 169,
+      "policy": "gain",
+      "replay_and_gpu_checks": 5400,
+      "seed": 4,
+      "selected": 9
+    }
+  ]
+}

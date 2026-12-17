@@ -27,7 +27,7 @@ def figure(means, fixed, specs, title, path):
         ax.set_xticks([55, 65, 75, 85, 95, 100])
         ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
         if metric != "gap":
-            ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=1 if metric == "land_land" else 0))
+            ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=1 if metric in ("land_land", "water_water") else 0))
         ax.spines[:].set_visible(False)
         ax.grid(axis="y", color="#e0e4e8")
         ax.tick_params(length=0, pad=6, labelsize=9)

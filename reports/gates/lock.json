@@ -1,0 +1,22 @@
+{
+  "comparison": ">=",
+  "files": {
+    "artifacts/gates/seed_0.json": "973f15f0c8bcea0be9abbc07f10ee250a2922e99746f5075c9abd0e8e81a198b",
+    "artifacts/gates/seed_1.json": "cd832cd786bf698183cfd47df30f6f5478f19f1cb7f9c31341fbe2fa60279f90",
+    "artifacts/gates/seed_2.json": "1e831c80a65c1103430a3b414f759b84d717ec3bc2bbad5fcde493f5f49781f5",
+    "artifacts/gates/seed_3.json": "3c48d7426b3d7634a76f1237e237f255b4401765d4e6edac57a20791f28d0e13",
+    "artifacts/gates/seed_4.json": "055a10b1dbff8d182f03495f1562bb6ea4acd0b269710aeb4629b27943b636ad",
+    "reports/confidence/confidence_lock.json": "ce0b34f264c337081400b9c84ad5bd91121e9c06c77caef77914bbdcf73cb730",
+    "reports/gates/caps.csv": "e80c4bc21644b9a2c5029e865bee868b8e15c21e867075996e40cfb1b435db82",
+    "reports/gates/operations.json": "208c1461ec75567175e223dc41716e46f16d9f76af3f60a73c91c2f4b65b1663",
+    "reports/gates/scores.csv": "07495f626839228426eef18c89b74c92d5af3105ca84c0341a363266c24413a0",
+    "reports/gates/selected.csv": "635728c41656970ef5a05685ecf1a01cf8d8c30282dd6309dc6e5fc09c1c82b5"
+  },
+  "gain_reference": "final",
+  "partition": "threshold_select",
+  "reference": "fixed_final",
+  "thresholds": [
+    "live_early",
+    "live_middle"
+  ]
+}
