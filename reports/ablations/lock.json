@@ -1,0 +1,22 @@
+{
+  "comparison": ">=",
+  "files": {
+    "artifacts/ablations/seed_0.json": "b9e939739aa79807939ad818f4d7e6af79ef52a10448c920a7e3f4f0927abde9",
+    "artifacts/ablations/seed_1.json": "bdbb4b02cf700072d9bc14bf34e284e63de56ac5631f43f12dda5afd6f7c16ca",
+    "artifacts/ablations/seed_2.json": "bbd84c44af12bf9378780954202b3a36bb17b925089a129d1d191229588e456a",
+    "artifacts/ablations/seed_3.json": "32f496a57b86d61d3a0e73d33f89f99d4330e0cc4d7eced2cfe781459b1bc1ff",
+    "artifacts/ablations/seed_4.json": "3f0911451961c359cc9e1910fecf67add179352ebf49c034db8bb9cc430d1b1e",
+    "reports/ablations/caps.csv": "bfb75112029099cfad4249163007fd2d3ad0efb0ccfad68c47d08c8b608bb88d",
+    "reports/ablations/grid.csv": "3299fca7d5484662bc5988ba7512529901de323b64351918cd1520cb167b150e",
+    "reports/ablations/operations.json": "62da32287f7510df453df7c66b361573f870e69272887668ae6b084d50f8ecea",
+    "reports/ablations/scores.csv": "a613047d2ba95f1cc86b5bcd6d54f04154da6e465e045e7a970016bb88d07b3c",
+    "reports/ablations/selected.csv": "85e5c8779404be6a8b29568e13cb7a557ede46ed9a7633a291682bab26f45205",
+    "reports/confidence/confidence_lock.json": "ce0b34f264c337081400b9c84ad5bd91121e9c06c77caef77914bbdcf73cb730",
+    "reports/gates/lock.json": "b2c43f4288d6a8c3dca3d02b916cbe63f5ce2f00340c6095b2f5ccff645048a3"
+  },
+  "partition": "threshold_select",
+  "thresholds": [
+    "live_early",
+    "live_middle"
+  ]
+}

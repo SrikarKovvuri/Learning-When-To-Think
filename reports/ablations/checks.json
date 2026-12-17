@@ -1,0 +1,488 @@
+{
+  "backbone_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "probe_per_group": 8,
+  "test_images": 0,
+  "verified": [
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "correctness",
+      "replay_checks": 5400,
+      "seed": 0,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 0,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 1,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "correctness",
+      "replay_checks": 5400,
+      "seed": 2,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 2,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 2,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 3,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 3,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 3,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 3,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 256,
+      "points": 8,
+      "policy": "correctness",
+      "replay_checks": 4800,
+      "seed": 4,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 256,
+      "points": 8,
+      "policy": "gain",
+      "replay_checks": 4800,
+      "seed": 4,
+      "variant": "logits"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "correctness",
+      "replay_checks": 6000,
+      "seed": 4,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 320,
+      "points": 10,
+      "policy": "gain",
+      "replay_checks": 6000,
+      "seed": 4,
+      "variant": "balanced"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "correctness",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "history"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "correctness",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "trajectory"
+    },
+    {
+      "gpu_checks": 256,
+      "points": 8,
+      "policy": "correctness",
+      "replay_checks": 4800,
+      "seed": 4,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 256,
+      "points": 8,
+      "policy": "gain",
+      "replay_checks": 4800,
+      "seed": 4,
+      "variant": "mlp"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "correctness",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "history_mlp"
+    },
+    {
+      "gpu_checks": 288,
+      "points": 9,
+      "policy": "gain",
+      "replay_checks": 5400,
+      "seed": 4,
+      "variant": "history_mlp"
+    }
+  ]
+}

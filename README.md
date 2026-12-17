@@ -14,9 +14,15 @@ Use `--cap 90` to change the mean compute budget from the default 75%. Add `--vi
 
 ## Current milestone
 
-**[Review the three routing policies on validation](docs/GATE_REVIEW.md)**. Neither logistic policy consistently beat confidence. Similar overall accuracy concealed large differences between the four bird and background groups. The official test split remains untouched.
+**[Explore the six gate ablations](docs/ABLATIONS.md)** across ten compute budgets and both training objectives. A logits-only gate increased overall accuracy at the 70% cap while reducing accuracy on both waterbird groups. Class balancing helped the original gain gate route more waterbirds on land to deeper heads at moderate budgets. All reported comparisons use validation data. The official test split remains untouched.
 
-![Accuracy and typical–unusual gap at ten compute caps](reports/gates/tradeoff.png)
+![Overall and group accuracies at a 70% cap](reports/ablations/accuracy_at_70.png)
+
+## Reproduce the ablations
+
+With the environment, data and original feature cache prepared, run `./scripts/run_ablations.ps1` to extract layer 1 validation features if necessary and reproduce the comparisons from the saved gates. Use `./scripts/run_ablations.ps1 -Train -Workers 12` to repeat the parallel fits. This requires the independent heads and prior routing reports, which are included in this repository. See [training](lwtt/ablations.py), [inputs and inference costs](lwtt/variants.py), [reporting](lwtt/ablation_report.py) and [GPU checks](lwtt/check_ablations.py).
+
+The [original comparison](docs/GATE_REVIEW.md) covers the confidence, correctness and gain policies shown in the demo.
 
 ## Reproduce the learned comparison
 
