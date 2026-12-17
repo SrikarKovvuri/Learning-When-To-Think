@@ -125,7 +125,7 @@ The implementation caches all three head predictions for analysis, then replays 
 Early exits decide which errors a model has a chance to repair. At the 70\% budget, two rules stopped the same number of images early. The simpler learned rule gained 118 correct answers overall, yet it stopped all 144 cases where the final head could have corrected an early mistake on a waterbird pictured on land. A separate experiment showed that giving both bird classes equal weight during training moved more computation toward that group at a cost to overall accuracy. To understand who benefits from a second look, it helps to report how much work each group receives and how many correctable mistakes the first gate lets through.
 
 \section*{Author and contributions}
-Srikar Kovvuri is the sole author. He formulated the research questions, chose the experimental comparisons, proposed using earlier hidden representations and interpreted the findings. Code, checkpoints, reports and instructions are available at \url{https://github.com/SrikarKovvuri/Learning-When-To-Think}.
+I, Srikar Kovvuri, was the sole student contributor to this project. I developed the research questions, chose the experiments, proposed using features from earlier layers and interpreted the results. Code, checkpoints, reports and instructions are available at \url{https://github.com/SrikarKovvuri/Learning-When-To-Think}.
 
 \section*{AI assistance}
-OpenAI Codex assisted with explaining concepts, writing and debugging code, running experiments, analyzing results, preparing figures, and drafting and checking the manuscript.
+I used OpenAI Codex to clarify concepts, write and debug code, run and analyze experiments, and draft and review this report.
