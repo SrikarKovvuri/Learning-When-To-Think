@@ -1,0 +1,179 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\definecolor{inkblue}{HTML}{165778}
+\hypersetup{colorlinks=true,citecolor=inkblue,linkcolor=inkblue,urlcolor=inkblue,
+  pdfauthor={Srikar Kovvuri},pdftitle={Learning When to Think: Adaptive Computation Under Spurious Correlations},
+  pdfsubject={Columbia University, Fall 2026 course project}}
+\newcommand{\repo}{https://github.com/SrikarKovvuri/Learning-When-To-Think}
+\makeatletter
+\def\icmlcorrespondingauthor@text{Srikar Kovvuri}
+\renewcommand{\ICML@preprint}{\textit{Final course project, Fall 2026.}\quad\href{\repo}{Code and results on GitHub.}}
+\makeatother
+\icmltitlerunning{Learning When to Think on Waterbirds}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\twocolumn[
+\icmltitle{Learning When to Think:\texorpdfstring{\\}{ }Adaptive Computation Under Spurious Correlations}
+\begin{icmlauthorlist}
+  \icmlauthor{Srikar Kovvuri}{cu}
+\end{icmlauthorlist}
+\icmlaffiliation{cu}{Columbia University, New York, NY, USA}
+\icmlkeywords{early exits, adaptive computation, spurious correlations, Waterbirds}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+An image classifier can save work by answering some questions early and spending more time on others. Which images should get a second look? I study this choice on Waterbirds, where a bird's surroundings can mislead a classifier. I compare three rules for deciding when to stop. One trusts confident predictions. The others learn to estimate whether the current answer is right or whether more computation will improve it. Across ten budgets, their overall validation accuracies differed by at most 1.50 percentage points. Yet a closer look at a simplified learned rule revealed a large tradeoff. At a budget of 70\% of full computation, this rule and the confidence rule both stopped early on 60\% of images. The learned rule accepted only landbird predictions. Overall accuracy rose from 71.50\% to 75.43\%, while accuracy on waterbirds pictured on land fell from 15.56\% to 2.99\%. Counting the mistakes a deeper classifier could have fixed helps explain how both changes can happen together.
+\end{abstract}
+
+\section{Introduction}
+A goldfinch pictured over water is still a landbird. An Arctic tern pictured against trees is still a waterbird. The task is to identify the kind of bird in the picture, regardless of the scenery. Yet a computer trained mostly on landbirds over land and waterbirds over water can often get the right answer by looking at the background. That association is a \emph{spurious correlation}. It predicts the label in the training set even though it does not determine what kind of bird appears in the picture.
+
+Now suppose the computer gets three chances to answer. The first answer takes about half the work of running the entire network. If it is right, stopping there saves work. If it is wrong, continuing may give the network enough information to correct itself. A rule that decides whether to stop is called a \emph{gate}. The complete set of rules for an image is its \emph{routing policy}.
+
+Consider what happened to these two birds in a run where the model could use 75\% of the full network's work on average. Its first answers were wrong for both. It called the goldfinch a waterbird with 95\% confidence. A rule that trusts confident answers stopped immediately. A learned gate sent the image on, and the final answer was correct. For the tern, the learned gate stopped too soon and the confidence rule got it right. The same gate that helped one bird hurt another.
+
+The Waterbirds dataset makes it possible to count how often each outcome occurs \citep{sagawa}. The images used to compare policies, called the \emph{validation set}, include many more landbirds than waterbirds. A rule that helps landbirds and harms waterbirds might therefore raise the average score. Comparing average scores alone would miss who lost the chance to get a correct answer.
+
+I ask three questions. How accurately can each policy classify birds for a given amount of computation? Which groups lose the most opportunities for correction? Can a gate make better decisions if it sees how the network's earlier predictions evolved, or if it gives the two bird classes equal weight during training? I compare all policies on the same images using the same bird classifiers. This way, a change in the answer can be traced to the decision about when to stop.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/network.pdf}
+\caption{Follow one image from left to right. Each blue box processes the image further. A black box (head) predicts the bird class, and a green box (gate) decides whether to accept that answer. If both gates say to continue, the last head decides. The dashed arrow carries the early prediction score, called a logit, to the learned middle gate.}
+\label{fig:network}
+\end{figure*}
+
+\section{Related work}
+\paragraph{Early exits.}
+BranchyNet adds classifiers partway through a network so that confident predictions can exit early \citep{branchy}. A deeper classifier sometimes changes a correct answer into an error, a failure studied in shallow-deep networks \citep{sdn}. I therefore count both corrections and newly introduced errors. Recognizing that an answer is uncertain helps only if the later layers can do better.
+
+\paragraph{Dataset bias and intermediate predictions.}
+\citet{sagawa} use Waterbirds to study how a classifier performs on its least accurate group when group sizes change. OccamNets combine multiple exits with gates trained to recognize correct predictions as part of a strategy for mitigating dataset bias \citep{occam}. \citet{tiwari} use predictions from intermediate layers to identify bias-related errors and guide training. Here the three bird classifiers remain unchanged as the routing policy varies. This isolates the effect of choosing which answer to return.
+
+\paragraph{Selective prediction.}
+\citet{jones} show that selective classification can magnify group disparities as a classifier abstains on more examples. An early-exit system also selects which examples to accept. The remaining examples receive a later prediction, so every image gets an answer. The value of deferring therefore depends on the joint behavior of the shallow and deep classifiers. The analysis below measures this dependence directly on each group.
+
+\section{Model and routing policies}
+\subsection{One network, three predictions}
+I use ResNet-18, a neural network that processes an image in four stages \citep{he}. Each stage produces a set of numerical maps describing the image. Averaging each map over its spatial positions gives one number per map. The resulting list of numbers is a \emph{pooled representation}. The lists after stages 2, 3 and 4 have 128, 256 and 512 entries, respectively.
+
+The network starts with weights learned on ImageNet. I freeze those weights and its normalization statistics, so every policy works from the same features. I attach a small classifier, called a \emph{head}, at each of the last three stages. These are the early ($E$), middle ($M$) and final ($F$) exits in Figure~\ref{fig:network}. Each head combines its list of features $h_i$ into a single score $z_i$, called a \emph{logit}. The sign determines the predicted bird class $\hat y_i$.
+% The indicator equals one for a nonnegative logit.
+\begin{equation}
+ z_i=w_i^\top h_i+b_i,\qquad \hat y_i=\ind[z_i\geq 0].
+\end{equation}
+Here $w_i$ and $b_i$ are the learned weights and offset. The prediction is 1 (waterbird) if the score is zero or positive, and 0 (landbird) otherwise.
+
+At each of the first two exits, the policy compares a stop score $s_i$ with a cutoff $\tau_i$. If $s_i\geq\tau_i$, the image leaves with the current answer. Otherwise the network processes the next stage. The final head returns an answer for every image still in the network.
+
+\subsection{Confidence}
+How strongly does the head favor its answer? A logit of $-5$ favors landbird as strongly as $+5$ favors waterbird. Both are far from the decision boundary at zero. The confidence rule uses that distance to compute a score between 0.5 and 1.
+\begin{equation}
+ s_i^{\mathrm{conf}}=\sigma(|z_i|).
+\end{equation}
+The sigmoid function $\sigma(u)=1/(1+e^{-u})$ converts distance to a probability assigned by the head. A high score can still be wrong. In the goldfinch example, the early score of 0.950 clears the cutoff of 0.895, so this rule returns waterbird.
+
+\subsection{Learned gate inputs}
+Two images can have the same current confidence and very different histories. For instance, an image whose logit went from $-5$ to $+3$ has switched classes. One that went from $+5$ to $+3$ has not. Both learned policies can use this distinction. Their input lists are
+\begin{align}
+ x_E &= [h_E, |z_E|],\\
+ x_M &= [h_M, |z_M|, z_E, \ind[\hat y_E\ne\hat y_M]].
+\end{align}
+The early gate receives 129 numbers, and the middle gate receives 259. A linear gate can reproduce the current signed score by weighting and adding the same features as the head. Giving it the absolute value separately lets it recognize high confidence for either class. At the middle exit, the early score tells the gate which class the first head favored and how strongly. The last input is 1 if the prediction changed and 0 otherwise. When making a decision, neither gate sees the true class, the background label or features from later stages.
+
+\subsection{Correctness}
+The first learned rule asks how often the current head is right on similar images. Training assigns a 1 to a correct answer and a 0 to an error. Writing this indicator as $a_i=\ind[\hat y_i=y]$, a binary logistic regression learns a weighted combination of the inputs and converts it to a probability.
+\begin{equation}
+ s_i^{\mathrm{correct}}=P(a_i=1\mid x_i).
+\end{equation}
+For the goldfinch, this gate assigns the early answer a correctness probability of 0.242. Its cutoff is 0.514, so it continues. It continues again at middle. The final head returns landbird. Both gates train independently and in parallel on all gate-fitting images. At inference only images that survive the first decision reach middle. All counts of middle decisions use those images alone.
+
+\subsection{Expected improvement}
+I call the second learned rule \emph{gain routing}. It asks whether a later head is likely to help. Suppose the final head repeats an early mistake. The correctness gate would have good reason to distrust the early answer, but continuing would change nothing. To distinguish these cases, I train on the change in correctness between the current and final heads,
+\begin{equation}
+ G_i=a_F-a_i\in\{-1,0,+1\}.
+\end{equation}
+A correction has value $+1$ and a newly introduced error has value $-1$. Both a persistent error and a persistently correct prediction have value zero. A multinomial logistic regression estimates the probabilities of the three outcomes. Its expected improvement is
+\begin{equation}
+ g_i=P(G_i=+1\mid x_i)-P(G_i=-1\mid x_i).
+\end{equation}
+Let $D_i$ be the additional arithmetic cost of continuing from exit $i$ to the routed final prediction. The gain policy uses the stop score
+\begin{equation}
+ s_i^{\mathrm{gain}}=\tfrac{1}{2}-\frac{D_M}{2D_i}g_i.
+\end{equation}
+A high expected improvement per additional operation lowers the score and favors continuing. At a given exit, $D_i$ is constant across images. Rescaling therefore preserves the order used to form threshold quantiles. The joint threshold search enforces the budget. At early, using the final answer as the target is an approximation because an image that continues may still stop at middle.
+
+\section{Experimental design}
+\subsection{Data and split boundaries}
+Waterbirds places cutouts of birds onto land or water backgrounds \citep{sagawa}. I call landbirds on land and waterbirds on water \emph{typical}. The other two combinations are \emph{unusual}. In the training set, 4,555 of 4,795 images (95\%) are typical. In validation, each bird class appears about equally often on land and on water (Table~\ref{tab:data}). The scenery loses its usefulness as a clue, while landbirds still outnumber waterbirds by more than three to one.
+
+\begin{table}[t]
+\centering
+\caption{Official data used in this study. Each row identifies a bird class and its background. Only the validation split supplies gate-fitting and threshold-selection examples.}
+\label{tab:data}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Bird & Background & Train & Validation\\
+\midrule
+Landbird & Land & 3,498 & 467\\
+Landbird & Water & 184 & 466\\
+Waterbird & Land & 56 & 133\\
+Waterbird & Water & 1,057 & 133\\
+\midrule
+Total & & 4,795 & 1,199\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A \emph{seed} fixes the random choices in one run, including the initial head weights and which validation images play each role. For each of five seeds, I divide validation into 599 images for learning the gates and 600 for choosing their cutoffs. The split preserves the proportions of the four groups. No image serves both purposes in a single run. An audit found no exact image duplicates across official splits. I leave the 5,794 official test images unevaluated.
+
+I report performance on the 600 images used to choose cutoffs. A cutoff may look particularly good on the very examples used to pick it. The results are therefore exploratory validation estimates. The gates also see labeled examples of unusual backgrounds during fitting, so the study asks what they learn when given some examples of that shift.
+
+\subsection{Training the bird heads}
+I use the deterministic preprocessing associated with the ImageNet weights and cache pooled features for $224\times224$ input crops. The bird heads train on a group-stratified 80\% subset of the official training split. The remaining 959 training images supply the stopping criterion. The loss is the mean of three binary cross-entropies, with AdamW, learning rate $10^{-3}$, weight decay $10^{-4}$ and batches of 256.
+
+One pass through the training examples is an \emph{epoch}. After each pass, I check how well each head predicts the 959 images set aside. I record the epoch with the lowest loss for each head separately, ending the search after 30 epochs without improvement or at epoch 500. The heads then restart from the same initialization and train on all 4,795 training examples for their individually selected durations. Across runs, the early heads selected epochs 498--500, the middle heads 497--500 and the final heads 47--72. The shallow heads reached the search limit, so they might benefit from longer training.
+
+\subsection{Gate fitting and variants}
+A gate with many inputs can fit accidental patterns in a small sample. To discourage this, logistic regression penalizes large weights. I choose the strength of this penalty using three-fold cross-validation. Each third of the 599 fitting images takes a turn as a check on a model fitted to the other two thirds. The split preserves target frequencies. I choose the value of $C$ in $\{0.001,0.01,0.1,1,10\}$ that minimizes log loss, a measure that penalizes confident errors heavily. Each training fold supplies the means and scales of the continuous inputs. The class-switch indicator stays binary. I then refit on all 599 images.
+
+After examining the original comparison, I evaluated six variants for each target. The \emph{logits-only} variant replaces pooled features with the current signed logit, retaining its magnitude and the middle history terms. The \emph{balanced} variant gives equal total weight to each true bird class during fitting. It estimates inverse-frequency weights inside each training fold and applies them to validation loss within that fold. The final threshold search still maximizes unweighted accuracy.
+
+The \emph{history} variant adds the pooled 64-dimensional first stage at both exits and the 128-dimensional second stage at middle. The \emph{trajectory} variant adds early magnitude, change in confidence, absolute logit change and early confidence times disagreement at middle. Finally, two multilayer perceptrons (MLPs) use the original or history inputs. Each has one hidden layer of 16 sigmoid units. A preliminary ReLU fit reached its optimizer limit. Both reported MLP variants use the revised smooth activation, full-batch L-BFGS and a three-fold search over penalties $\{0.1,1,10,30,100\}$.
+
+\subsection{Measuring compute and selecting exits}
+The budget applies to the average image. A 75\% cap still permits some birds to use the entire network if others finish cheaply enough. For each image $j$, I add up the operations performed up to its chosen exit $r_j$. Dividing their sum by the number $N$ of images gives the average cost $\bar C$. Dividing again by the cost of a direct final prediction gives the fraction $c$ shown on the plots.
+\begin{equation}
+ \bar C=\frac{1}{N}\sum_{j=1}^{N} C(r_j),\qquad
+ c=\frac{\bar C}{C_{\mathrm{direct}}}.
+\end{equation}
+The direct reference runs the backbone and final head only, costing 3.637 billion operations per image. A multiply-accumulate counts as two operations. The ledger also includes normalization, nonlinearities, pooling, residual additions, visited heads and gate scoring. A routed final answer therefore costs slightly more than a direct one. The measurements exclude indexing, memory traffic and hardware overhead. They describe arithmetic rather than elapsed time.
+
+For each exit, I sort the 600 scores and take cutoffs at the minimum, maximum and every tenth of the distribution in between. I include rules that always stop or always continue. Pairing all 13 early choices with all 13 middle choices gives 169 candidate policies per run and model. At each cap from 55\% to 100\% in five-point steps, I select the most accurate pair within budget. Ties favor lower cost, then the smaller early and middle cutoffs in that order. Only images that continue pay the cost of later stages. To prevent rounding near a cutoff from changing a live decision, the learned cutoffs can move by up to $10^{-6}$ without crossing any validation score.
+
+\subsection{Outcomes and uncertainty}
+Overall accuracy is the fraction of all images classified correctly. I also compute accuracy separately for each of the four groups. The lowest of those four scores in each run is the \emph{worst-group accuracy}. I use two letters to name a group, with bird class first and background second. For example, $A_{LW}$ is accuracy on landbirds pictured on water. The \emph{typical--unusual gap} measures how many percentage points better the model does on typical backgrounds,
+\begin{equation}
+ \Delta=\tfrac12(A_{LL}+A_{WW})-\tfrac12(A_{LW}+A_{WL}).
+\end{equation}
+The equal weights prevent one bird class from dominating either side. However, a smaller gap can reflect a loss on typical examples. The four group scores remain essential.
+
+The five runs each evaluate 600 images. Because a bird can appear in several runs, the resulting 3,000 image--seed observations represent 1,169 distinct images. I average rates across runs and report counts across all observations.
+
+To estimate how sensitive a comparison is to the birds included, I use a paired Bayesian bootstrap. Each of 2,000 repetitions gives every distinct image a random exponential weight, shared across its appearances and across policies. Weights are normalized within each group and seed. Overall accuracy retains the original group proportions. I average each policy difference across seeds and report the middle 95\% of the resulting differences. These intervals hold the fitted models and cutoffs fixed. They exclude uncertainty from retraining and model selection, and do not adjust for the number of comparisons.
+
+\input{results}
+\bibliography{refs}
+\bibliographystyle{icml2027}
+\end{document}

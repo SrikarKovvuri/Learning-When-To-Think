@@ -2,6 +2,12 @@
 
 Compare confidence, learned correctness and expected improvement across compute levels using one frozen ImageNet ResNet-18 and three binary Waterbirds heads.
 
+## Final report
+
+[Read the paper (PDF)](output/pdf/Learning-When-to-Think.pdf) or [download the editable Overleaf project (ZIP)](output/Learning-When-to-Think-Overleaf.zip). The paper reports validation results across ten compute budgets. The official test split remains unevaluated.
+
+To edit the report, upload the ZIP as a new Overleaf project and compile [main.tex](paper/main.tex). The archive includes the ICML 2027 style files, bibliography and figures. To regenerate all three figures from the saved results, run [scripts/paper_plots.py](scripts/paper_plots.py) in the project environment.
+
 ## Run an end-to-end demo
 
 After [local setup](#local-setup-windows-powershell), run `./.venv/Scripts/python.exe -m lwtt.download` to prepare the Waterbirds data, then run the command below. The repository includes the fitted heads, routers and selected thresholds. The demo loads two validation JPEGs, runs conditional inference on CPU and prints each policy's exit, prediction and arithmetic cost. It checks the answers against saved validation replay.

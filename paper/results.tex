@@ -1,0 +1,131 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/curves.pdf}
+\caption{Original routing policies on Waterbirds validation. Each point averages five seeds at one of ten shared caps. Horizontal positions show realized arithmetic cost. Diamonds mark direct predictions at fixed exits. The right panel gives equal weight to both bird classes within each type of background.}
+\label{fig:curves}
+\end{figure*}
+
+\section{Results}
+\subsection{What does extra computation buy?}
+First consider sending every image to the same exit. Always taking the early answer gave 57.00\% accuracy at 54.76\% of full cost. Always taking the middle answer gave 63.70\% accuracy at 77.38\% of full cost. Always taking the final answer gave 81.70\% accuracy at full cost. Could a policy spend about as much as the middle head and do better? Confidence routing reached 75.63\% accuracy at just 74.25\% of full cost. Stopping half the images early freed enough computation to send 36.17\% of all images to the final head.
+
+Figure~\ref{fig:curves} compares the three original policies. At each of the ten shared caps the difference between the highest and lowest mean overall accuracies was at most 1.50 percentage points. Gain had its largest advantage over confidence at the 60\% cap, where it achieved 62.80\% versus 61.30\% at costs of 59.21\% and 58.98\%, respectively. The paired interval for this 1.50-point difference ran from $-0.37$ to $+3.28$ points. Confidence led both original learned policies at the 80\%, 85\% and 90\% caps. No original policy led throughout the range.
+
+Near full depth, confidence routing reached 81.27\% accuracy at 88.43\% compute, compared with 81.70\% at direct final. The corresponding accuracies on waterbirds on land were 41.91\% and 47.01\%. Saving 11.57\% of the arithmetic coincided with a 0.43-point overall loss and a 5.10-point loss for that group. The aggregate tradeoff alone gives an incomplete description of the effect of early stopping.
+
+\subsection{Which mistakes did later heads fix or introduce?}
+To separate the effects of stopping and continuing, I compare the actual returned prediction with the early answer on each image. A \emph{fix} occurs when the early answer is wrong and the returned answer is correct. A \emph{regression} is the reverse. The net difference in correct predictions is the number of fixes minus regressions. This comparison includes a policy's middle answers as well as its final answers.
+
+\begin{table}[t]
+\centering
+\caption{Effect of continuing beyond early at the 75\% cap. Counts pool 3,000 image--seed observations per policy. Net is the increase in correct answers over always exiting early.}
+\label{tab:repairs}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Continued & Fixes & Regressions & Net\\
+\midrule
+Confidence  & 1,500 & 588 & 29 & 559\\
+Correctness & 1,320 & 555 & 17 & 538\\
+Gain        & 1,380 & 583 & 16 & 567\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:repairs} shows two ways to attain a similar net improvement. Confidence fixed five more errors than gain but spoiled thirteen more correct predictions. The resulting eight-answer advantage for gain corresponds to only 0.27 percentage points. This small net difference conceals much larger changes in both directions.
+
+Consider just the waterbirds on land for which these policies chose different depths. Confidence went deeper on 96 observations. Relative to the answer gain returned on those same observations, confidence fixed 51 mistakes and introduced three. Gain went deeper on five observations, fixing three mistakes and introducing none. The net advantage of 45 correct answers for confidence in this group was more than offset elsewhere. Gain returned 75 additional correct answers for landbirds on water, three more for landbirds on land and 25 fewer for waterbirds on water.
+
+These counts compare two feasible policies. A different question is whether a stopped bird \emph{could} have been corrected by the final head. I call an image a recoverable early error when $a_E=0$ and $a_F=1$. Counting the recoverable errors stopped at early measures how many opportunities the first decision removes. It gives no credit for simply identifying an uncertain bird that all three heads misclassify. Sending every recoverable case deeper would require knowledge unavailable at inference and could exceed the budget.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/groups.pdf}
+\caption{Five-seed group accuracy at realized compute across all ten caps. Each panel uses its own vertical scale. The logits-only correctness policy performs well on landbirds on water at moderate cost, but many waterbirds on land stop before the final classifier. Class balancing substantially changes the allocation made by gain routing.}
+\label{fig:groups}
+\end{figure*}
+
+\subsection{Equal exit rates, different birds}
+At every cap from 60\% through 90\%, both original learned policies trailed confidence on waterbirds on land. To understand how this pattern could arise, I examined a simpler correctness gate. At the first exit this gate sees just the signed logit and its absolute value. For example, scores of $-5$ and $+5$ look identical to the confidence rule. The simpler learned gate sees $(-5,5)$ and $(+5,5)$. It can learn to accept one and send the other on.
+
+At the 70\% cap the logits-only correctness policy and confidence routing both stopped 1,800 of 3,000 observations (60\%) at the first exit. This lets us compare \emph{which} images continued while holding the number fixed. The policies used 69.63\% and 69.38\% of full computation, respectively. The logits-only policy had higher overall accuracy in every run. Mean accuracy rose from 71.50\% to 75.43\%, an advantage of 3.93 points with a paired interval of $[2.27,5.63]$ points.
+
+\begin{table}[t]
+\centering
+\caption{First decisions at the 70\% cap. The top rows group observations by the early prediction. The lower rows count early mistakes the final head could correct, grouped by the true bird and background. Both policy columns count stops at early.}
+\label{tab:stops}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Subset & Total & Confidence & Logits only\\
+\midrule
+Predict landbird & 1,829 & 1,379 & 1,800\\
+Predict waterbird & 1,171 & 421 & 0\\
+\midrule
+Landbird on water & 553 & 156 & 0\\
+Waterbird on land & 144 & 86 & 144\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:stops} reveals the asymmetry. The logits-only gate accepted 98.4\% of predicted landbirds and no predicted waterbirds. It stopped all 144 recoverable waterbird-on-land errors at the first exit. Every one of the 553 recoverable landbird-on-water errors continued. The router can learn this behavior because the early prediction itself is informative about reliability. Among the tuning observations, 78.6\% of early landbird predictions were correct, compared with 23.3\% of early waterbird predictions.
+
+The result was a redistribution of correct answers. Relative to confidence, the logits-only policy gained 213 correct answers on landbirds on water and three on landbirds on land. It lost 42 on waterbirds on land and 56 on waterbirds on water. This gives 118 more correct answers in total, even as both waterbird groups lost ground. Waterbird-on-land accuracy fell from 15.56\% to 2.99\%, a difference of $-12.57$ points with a paired interval of $[-18.98,-7.38]$.
+
+The typical--unusual gap also appeared to improve, narrowing from 62.10 to 50.91 points. Much of the change came from a decline in typical accuracy, from 96.40\% to 88.07\%. A smaller gap can thus coexist with lower worst-group accuracy. Figure~\ref{fig:groups} shows how this tradeoff changes as more images reach the final classifier.
+
+\begin{table*}[t]
+\centering
+\caption{Gate variants at the 75\% validation cap. Compute is the mean percentage of direct final operations. Overall and group accuracies are percentages. The gap is in percentage points. The final two columns give overall and worst-group accuracy when the same variant predicts correctness instead of gain. Waterbirds on land form the worst group throughout this table. Confidence has no fitted target.}
+\label{tab:variants}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{7}{c}{Gain routing or confidence baseline}&\multicolumn{2}{c}{Correctness}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-10}
+Variant & Compute & Overall & LL & LW & WL & WW & Gap & Overall & Worst\\
+\midrule
+Confidence & 74.25 & 75.63 & 99.74 & 61.37 & 22.16 & 94.57 & 55.39 & --- & ---\\
+\midrule
+Original & 74.07 & 75.90 & 100.00 & 67.81 & 8.69 & 87.02 & 55.26 & 74.93 & 8.08\\
+Logits only & 74.15 & 77.07 & 99.74 & 69.18 & 11.68 & 90.65 & 54.77 & 76.73 & 9.88\\
+Balanced & 74.24 & 73.97 & 99.74 & 58.71 & 23.95 & 87.02 & 52.05 & 71.43 & 22.46\\
+History & 73.64 & 75.33 & 99.83 & 67.38 & 8.68 & 84.01 & 53.89 & 75.07 & 7.19\\
+Trajectory & 74.40 & 76.80 & 100.00 & 69.27 & 9.88 & 88.84 & 54.84 & 76.13 & 11.38\\
+MLP & 74.22 & 76.23 & 99.91 & 67.21 & 11.68 & 89.44 & 55.23 & 75.50 & 9.88\\
+History + MLP & 74.20 & 76.03 & 99.91 & 66.95 & 11.37 & 88.83 & 55.21 & 75.57 & 10.78\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Does seeing earlier layers help the gate?}
+The history variant tests whether earlier features allow a gate to recognize a suspicious prediction before it stops. Its early gate sees 193 inputs and its middle gate sees 451. In contrast, the logits-only gate sees two and four. Appending earlier features lets a linear model weight each stage separately. It cannot directly represent arbitrary interactions between stages. The MLP variants test whether a small nonlinear model helps exploit these interactions.
+
+At the 75\% cap, gain with history obtained 75.33\% overall and 8.68\% on waterbirds on land, close to the original 75.90\% and 8.69\% (Table~\ref{tab:variants}). History with an MLP reached 11.37\% on that group. The MLP without history reached 11.68\%. Trajectory features helped the correctness policy on this group by 3.30 points, but most of the group's early errors still never reached middle. These comparisons offer little evidence that the extra hidden representations by themselves solve the allocation problem. The small gate-fitting set also limits the conclusions one can draw about larger models.
+
+\subsection{Changing the training weights changes the routes}
+The balanced gain policy raised accuracy on waterbirds on land in all five seeds at the 75\% cap. Mean accuracy for this group rose from 8.69\% to 23.95\%, an increase of 15.26 points with a paired interval of $[10.23,21.49]$. The overall cost changed little, from 74.07\% to 74.24\%. Within the group, however, pooled cost rose from 59.50\% to 68.58\% of direct final operations. Of the 144 recoverable early errors, the original gain policy stopped 119 at early and the balanced policy stopped 76.
+
+This improvement carried a cost elsewhere. Landbird-on-water accuracy fell 9.10 points, and overall accuracy fell 1.93 points with a paired interval of $[-3.12,-0.76]$. The appropriate comparison also depends on the baseline. Relative to confidence, balanced gain improved waterbird-on-land accuracy by only 1.79 points, with an interval spanning $-5.11$ to $+8.72$ points. The evidence is stronger for a change in the behavior of the learned gate than for a general advantage over confidence routing.
+
+\section{Discussion}
+\paragraph{The first gate limits what the second can repair.}
+At the 75\% cap the original gain policy stopped 289 of 334 waterbird-on-land observations at early. Only three of those decisions were correct. Even granting a correct answer on all 45 remaining observations would give at most $48/334=14.4\%$ pooled accuracy with the early decisions fixed. Confidence routing already achieved $74/334=22.2\%$ on the same observations. This bound explains why improving only the middle decision cannot close the gap at this operating point. Jointly changing the early threshold can change the bound.
+
+\paragraph{What the evidence supports.}
+The exit counts establish that predicted class and routing were strongly associated. They do not establish that a particular feature encodes water or that the background caused a specific decision. The bird heads may also fail because of pose, visibility or species. A direct test of background sensitivity would hold a bird foreground fixed, vary its background and measure whether the exit changes. A second dataset could test whether class weighting has similar effects under other correlations.
+
+\paragraph{Scope and reliability.}
+This study uses one frozen backbone, a binary task and 599 gate-fitting examples per seed. Only 8--16 fitting examples per gain gate were cases where final inference spoiled a correct answer. Estimating that rare outcome is difficult. The six variants and illustrative budgets were examined after observing validation results. Even consistent changes across seeds draw on overlapping images. A fresh evaluation with the routing rules held fixed would be necessary to establish the size of the effects on unseen birds.
+
+\paragraph{Reproducibility.}
+The implementation caches all three head predictions for analysis, then replays each pair of thresholds in exit order. Live conditional inference removes stopped images from the active batch. For the original learned policies, all 58,200 selected image--route checks matched live execution on exit and class. For the six variants, a stratified probe of eight birds per group per seed matched on all 18,560 checks. These checks concern the equivalence of decisions. They do not measure acceleration on hardware.
+
+\section{Conclusion}
+Early exits decide which errors a model has a chance to repair. At the 70\% budget, two rules stopped the same number of images early. The simpler learned rule gained 118 correct answers overall, yet it stopped all 144 cases where the final head could have corrected an early mistake on a waterbird pictured on land. A separate experiment showed that giving both bird classes equal weight during training moved more computation toward that group at a cost to overall accuracy. To understand who benefits from a second look, it helps to report how much work each group receives and how many correctable mistakes the first gate lets through.
+
+\section*{Author and contributions}
+Srikar Kovvuri is the sole author. He formulated the research questions, chose the experimental comparisons, proposed using earlier hidden representations and interpreted the findings. Code, checkpoints, reports and instructions are available at \url{https://github.com/SrikarKovvuri/Learning-When-To-Think}.
+
+\section*{AI assistance}
+OpenAI Codex assisted with explaining concepts, writing and debugging code, running experiments, analyzing results, preparing figures, and drafting and checking the manuscript.
