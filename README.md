@@ -2,6 +2,16 @@
 
 Compare confidence, learned correctness and expected improvement across compute levels using one frozen ImageNet ResNet-18 and three binary Waterbirds heads.
 
+## Run an end-to-end demo
+
+After [local setup](#local-setup-windows-powershell), run `./.venv/Scripts/python.exe -m lwtt.download` to prepare the Waterbirds data, then run the command below. The repository includes the fitted heads, routers and selected thresholds. The demo loads two validation JPEGs, runs conditional inference on CPU and prints each policy's exit, prediction and arithmetic cost. It checks the answers against saved validation replay.
+
+```powershell
+.\.venv\Scripts\python.exe -m lwtt.demo
+```
+
+Use `--cap 90` to change the mean compute budget from the default 75%. Add `--video` to export a 30-second silent clip with FFmpeg. [Demo instructions and timed narration](docs/DEMO.md) explain the two contrasting examples.
+
 ## Current milestone
 
 **[Review the three routing policies on validation](docs/GATE_REVIEW.md)**. Neither logistic policy consistently beat confidence. Similar overall accuracy concealed large differences between the four bird and background groups. The official test split remains untouched.
