@@ -1,0 +1,6 @@
+{
+  "max_epochs": 500,
+  "patience": 30,
+  "quantiles": 11,
+  "caps": 10
+}
