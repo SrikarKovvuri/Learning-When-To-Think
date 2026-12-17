@@ -4,7 +4,18 @@ Compare confidence routing with learned reliability across compute levels using 
 
 ## Current milestone
 
-**Completed:** steps 1–6, including verified head training for seeds 0–4. Read the [head-training review](docs/HEAD_REVIEW.md). Work stops here for review before fitting gates or evaluating official test performance.
+**[Review the confidence baseline on validation](docs/CONFIDENCE_REVIEW.md)** for the ten compute caps, group results, mistakes fixed and introduced, and training curves. The independent run uses separate stopping epochs for the three exits. The [original head review](docs/HEAD_REVIEW.md) documents the earlier shared-duration run. Both are preserved. Gate fitting and official test inference are pending review.
+
+## Reproduce the confidence baseline
+
+With the environment and feature cache prepared as below, run `./scripts/run_confidence.ps1` from PowerShell. Add `-Train` to train missing seeds. To repeat training from scratch, use a separate checkout without the generated `artifacts/independent` directory. The original shared-duration run is optional for this workflow.
+
+- [Independent stopping](lwtt/independent.py) uses [these overrides](configs/confidence.json) on the original optimizer configuration. Checkpoints and per-epoch histories live in [artifacts/independent](artifacts/independent).
+- [Trace generation](lwtt/traces.py) verifies the checkpoints and maps validation predictions back to the cached features.
+- [Operation counts](lwtt/costs.py), [conditional routing](lwtt/routing.py) and [validation sweep](lwtt/sweep.py) implement the confidence baseline.
+- [Verification](lwtt/check_confidence.py) checks the saved selections and live GPU routes. [Plotting](lwtt/plot_confidence.py) generates the review figures.
+
+The runner regenerates [confidence reports](reports/confidence), including the threshold snapshot. Keep the committed snapshot for comparisons. The validation results describe threshold selection performance. Reserve the official test split for the locked comparison.
 
 ## Local setup (Windows PowerShell)
 
@@ -25,9 +36,9 @@ Use the official Waterbirds v1.0 archive linked by [WILDS](https://github.com/p-
 
 The commands below reproduce the implemented stages; observed results and limitations are recorded in the review.
 
-## Run the head-training milestone
+## Prepare the cache and optionally reproduce the original head-training milestone
 
-After installation, run these stages from the repository root:
+After installation, run the first four commands from the repository root to prepare the cache. The last two apply only to the archived shared-duration experiment on a fresh run.
 
 ```powershell
 .\.venv\Scripts\python.exe -m lwtt.download
@@ -42,7 +53,7 @@ Alternatively, use `scripts/run_heads.ps1` for a fresh run. Completed seeds are 
 
 The GPU extracts frozen features. The 899 total head parameters train on CPU using the cached vectors. The cache contains official train and validation images only; no official test image inference occurs at this checkpoint. No official validation prediction metrics are computed.
 
-## Review artifacts
+## Original review artifacts
 
 - `configs/heads.json`: prespecified training settings.
 - `manifests/seed_*.json`: exact per-seed image partitions.

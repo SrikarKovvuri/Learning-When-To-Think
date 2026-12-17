@@ -1,0 +1,42 @@
+{
+  "backbone_sha256": "f5f371e8313850a536c6ce06d06ad0a883feae42a9b5928f4110312af988b610",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "probe_per_group": 8,
+  "verified": [
+    {
+      "candidates": 169,
+      "gpu_checks": 288,
+      "points": 9,
+      "replay_checks": 5400,
+      "seed": 0
+    },
+    {
+      "candidates": 169,
+      "gpu_checks": 320,
+      "points": 10,
+      "replay_checks": 6000,
+      "seed": 1
+    },
+    {
+      "candidates": 169,
+      "gpu_checks": 288,
+      "points": 9,
+      "replay_checks": 5400,
+      "seed": 2
+    },
+    {
+      "candidates": 169,
+      "gpu_checks": 320,
+      "points": 10,
+      "replay_checks": 6000,
+      "seed": 3
+    },
+    {
+      "candidates": 169,
+      "gpu_checks": 288,
+      "points": 9,
+      "replay_checks": 5400,
+      "seed": 4
+    }
+  ]
+}

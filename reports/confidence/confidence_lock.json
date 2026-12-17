@@ -1,0 +1,17 @@
+{
+  "comparison": ">=",
+  "files": {
+    "caps.csv": "6c4f964e70ec3b9e0ff4ea66eff6ecc0d66dac0184eef85014c2279859c67894",
+    "operations.json": "8fd22789195844e9e29de68b5f7103621b3e90801c9d0304ccd0ef45efa99ad6",
+    "selected.csv": "8bcf4c4c3a840829a74b95c324ecede8d92e16433764c0404ca1d21c0083d96a",
+    "traces.json": "36d13d4b174d93a130346fa22b6080b2f394afca16bf6b2662ead46a2945e4b4"
+  },
+  "partition": "threshold_select",
+  "reference": "fixed_final",
+  "settings": {
+    "caps": 10,
+    "max_epochs": 500,
+    "patience": 30,
+    "quantiles": 11
+  }
+}

@@ -1,6 +1,43 @@
 # Experiment protocol
 
-## Review checkpoint: heads only
+## Independent stopping and confidence baseline (current)
+
+The train, gate-fit, threshold-selection and test IDs are unchanged. The independent
+run supersedes the shared training duration below. It uses the same frozen features,
+initialization, minibatches and AdamW settings. Each exit tracks its own minimum
+internal-holdout BCE. Ties keep the earlier epoch. After 30 consecutive epochs
+without improvement or 500 epochs, freeze that head and restore its best weights
+for the selection checkpoint. A fresh full-training refit stops each head at its
+own selected epoch. Frozen parameters receive no optimizer updates. Retaining the
+three-loss mean keeps the gradient scale constant as heads finish.
+
+Each seed has 1,199 validation traces with a zero-based row index into the shared
+feature cache. Only the 600 threshold-selection rows enter baseline scoring,
+fixed-exit comparisons, threshold search and plots. The other 599 rows are
+reserved for future gate training. No official test inference is performed.
+
+Use sigmoid(abs(logit)) and exit on equality or above. Each exit has 11 empirical
+quantiles from 0 to 1 inclusive plus sentinels 0 (always) and 2 (never).
+Remove duplicate numerical thresholds. Form the full Cartesian product, using
+all selection images for each exit's quantiles. At each of 10 evenly spaced caps,
+maximize raw accuracy, then minimize actual mean operations, then take the
+lexicographically smallest threshold pair. Round the cheapest confidence route
+up to the next whole percent of direct final cost for the first cap. This leaves
+space for the planned small gates. Use 100% for the last cap. Reuse these same
+caps for the learned comparison after checking feasibility. Keep a per-cap map
+to distinct pairs so repeated selections do not become additional observations.
+
+For a 224 x 224 input the arithmetic ledger charges two operations per convolution
+or linear MAC, two for each batch-normalization affine transform, one per ReLU
+or residual addition, eight comparisons per 3 x 3 max pool output, and N operations
+per average of N values. The linear count includes bias. Each visited confidence
+decision costs six (absolute value, negate, exponential, addition, reciprocal,
+comparison). One class comparison is charged at the returned exit. This convention
+assigns one operation to an exponential. It excludes preprocessing, indexing,
+data movement and hardware overhead. Report normalized operations, with no
+inference latency claim. A routed final image pays for both earlier exits.
+
+## Original review checkpoint (shared durations, archived)
 
 Official Waterbirds split: 4,795 train, 1,199 validation, 5,794 test.
 For seeds 0–4, stratify validation by (bird, background) into 599 gate-fit and 600 threshold-selection images. Split official training 80/20, stratified by group, only to select head training duration. Reinitialize and refit all three heads on all official training images for the common selected duration. Never use official validation or test performance for head selection.
@@ -9,7 +46,7 @@ Pretrained torchvision ResNet18_Weights.IMAGENET1K_V1, frozen parameters and fro
 
 At this checkpoint cache train and official validation features only; leave official test image inference and all official validation/test prediction metrics unopened. Gate and threshold partitions are prepared but not fitted. Report internal training-holdout metrics as development diagnostics, never as final test results.
 
-## Agreed later experiment (not run at this checkpoint)
+## Planned learned comparison after confidence review
 
 Early logistic gate: early features + absolute early logit (129 inputs).
 Middle logistic gate: middle features + absolute middle logit + signed early logit + disagreement (259 inputs).
