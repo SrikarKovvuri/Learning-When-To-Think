@@ -23,6 +23,7 @@ def conditional(encoder, heads, images, early, middle, gates=None):
     x = b.maxpool(b.relu(b.bn1(b.conv1(images))))
     x = b.layer1(x)
     previous = None
+    history = (b.avgpool(x).flatten(1),) if gates is not None and getattr(gates[0], "history", False) else ()
     for i, (stage, head, threshold) in enumerate(zip(
             (b.layer2, b.layer3, b.layer4), heads.heads, (early, middle, None), strict=True)):
         x = stage(x)
@@ -31,7 +32,7 @@ def conditional(encoder, heads, images, early, middle, gates=None):
         if threshold is None:
             exits[live], logits[live] = i, z
             break
-        score = confidence(z).double() if gates is None else gates[i](pooled, z, previous)
+        score = confidence(z).double() if gates is None else gates[i](pooled, z, previous, *history)
         stop = score >= threshold
         exits[live[stop]], logits[live[stop]] = i, z[stop]
         live = live[~stop]
@@ -39,5 +40,7 @@ def conditional(encoder, heads, images, early, middle, gates=None):
             break
         if gates is not None and i == 0:
             previous = z[~stop]
+            if history:
+                history = (history[0][~stop], pooled[~stop])
         x = x[~stop]
     return exits, logits

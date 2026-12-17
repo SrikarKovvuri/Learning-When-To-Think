@@ -42,8 +42,9 @@ def stable_cut(values, threshold):
     return cut if lo < cut <= hi else threshold
 
 
-def grid_search(seed, policy, scores, correct, groups, limits):
-    costs = gate_costs(policy)
+def grid_search(seed, policy, scores, correct, groups, limits, *, costs=None):
+    if costs is None:
+        costs = gate_costs(policy)
     grid = []
     for a, b in product(*map(thresholds, scores.T)):
         routes = replay(scores, a, b)
